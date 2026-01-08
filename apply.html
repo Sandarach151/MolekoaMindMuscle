@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apply — Molekoa Mind & Muscle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: '#00ff00'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans min-h-screen">
+
+<!-- ================= NAV ================= -->
+<nav class="w-full border-b border-white/10 bg-black/80 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-xl font-extrabold tracking-wide">
+      MOLEKOA<span class="text-neon">.</span>
+    </a>
+    <span class="text-sm uppercase tracking-widest text-white/60">
+      Application
+    </span>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main class="px-6 py-20">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-black mb-6">
+        APPLY FOR TRANSFORMATION
+      </h1>
+      <p class="text-white/70 max-w-xl mx-auto">
+        This is not a casual inquiry.  
+        Applications are reviewed intentionally.  
+        Only those ready for discipline, pressure, and execution should proceed.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form class="space-y-10">
+
+      <!-- Name -->
+      <div>
+        <label class="block text-sm uppercase tracking-widest text-white/60 mb-2">
+          Full Name
+        </label>
+        <input
+          type="text"
+          required
+          placeholder="Your full name"
+          class="w-full bg-black border border-white/20 px-4 py-4 focus:outline-none focus:border-neon transition"
+        />
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <label class="block text-sm uppercase tracking-widest text-white/60 mb-2">
+          Contact Details
+        </label>
+        <input
+          type="text"
+          required
+          placeholder="Email or phone number"
+          class="w-full bg-black border border-white/20 px-4 py-4 focus:outline-none focus:border-neon transition"
+        />
+      </div>
+
+      <!-- Age -->
+      <div>
+        <label class="block text-sm uppercase tracking-widest text-white/60 mb-2">
+          Age
+        </label>
+        <input
+          type="number"
+          required
+          min="16"
+          placeholder="Your age"
+          class="w-full bg-black border border-white/20 px-4 py-4 focus:outline-none focus:border-neon transition"
+        />
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-white/10 pt-8"></div>
+
+      <!-- Submit -->
+      <div class="text-center">
+        <button
+          type="submit"
+          class="px-12 py-4 bg-neon text-black font-bold uppercase tracking-widest hover:scale-105 transition"
+        >
+          Submit Application
+        </button>
+
+        <p class="text-xs text-white/50 mt-6 max-w-md mx-auto">
+          Submitting an application does not guarantee acceptance.  
+          If aligned, you will be contacted directly.
+        </p>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="py-8 text-center text-white/50 text-sm border-t border-white/10">
+  © 2026 Molekoa Mind & Muscle
+</footer>
+
+</body>
+</html>

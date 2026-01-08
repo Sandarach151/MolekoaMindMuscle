@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Molekoa Mind & Muscle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: '#00ff00',
+            dark: '#000000'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-xl font-extrabold tracking-wide">
+      MOLEKOA<span class="text-neon">.</span>
+    </div>
+    <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+      <a href="#about" class="hover:text-neon">About</a>
+      <a href="#services" class="hover:text-neon">Training</a>
+      <a href="#philosophy" class="hover:text-neon">Philosophy</a>
+      <a href="#contact" class="hover:text-neon">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="min-h-screen flex items-center justify-center text-center px-6 pt-24">
+  <div class="max-w-4xl">
+    <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+      MOLEKOA<br>
+      <span class="text-neon">MIND & MUSCLE</span>
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl tracking-widest uppercase text-white/70">
+      Mind. Muscle. Mastery.
+    </p>
+
+    <p class="mt-8 max-w-2xl mx-auto text-white/80">
+      This is not fitness.  
+      This is a transformation system forged through discipline, pressure, and self-command.
+    </p>
+
+    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+      <a href="./apply.html" class="px-8 py-4 bg-neon text-black font-bold uppercase tracking-widest hover:scale-105 transition">
+        Apply Now
+      </a>
+      <a href="./blog.html" class="px-8 py-4 border border-white/30 uppercase tracking-widest hover:border-neon hover:text-neon transition">
+        View Blog
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="py-24 px-6 border-t border-white/10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+        A SYSTEM — NOT A PROGRAM
+      </h2>
+      <p class="text-white/80 mb-4">
+        Molekoa Mind & Muscle is a transformation philosophy built on one principle:
+        <span class="text-neon">true change begins internally.</span>
+      </p>
+      <p class="text-white/70">
+        We reject quick fixes, surface-level motivation, and empty promises.
+        What remains is a disciplined process of testing, refinement, and mastery.
+      </p>
+    </div>
+
+    <div class="border border-white/10 p-8">
+      <ul class="space-y-6">
+        <li>
+          <span class="text-neon font-bold">MIND</span><br>
+          Identity, belief systems, self-command
+        </li>
+        <li>
+          <span class="text-neon font-bold">MUSCLE</span><br>
+          Physical discipline, resilience, capability
+        </li>
+        <li>
+          <span class="text-neon font-bold">MASTERY</span><br>
+          Alignment, consistency, execution
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="py-24 px-6 bg-black border-t border-white/10">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+        TRAINING PATHWAYS
+      </h2>
+      <p class="text-white/70 max-w-2xl mx-auto">
+        These are not generic programs.  
+        Each pathway is designed to test, refine, and develop discipline through structured execution.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <!-- 1:1 Personal Training -->
+      <div class="border border-white/10 p-10 hover:border-neon transition">
+        <h3 class="text-xl font-bold mb-4">
+          1:1 Personal Training
+        </h3>
+
+        <p class="text-white/70 mb-6">
+          Precision-driven physical training delivered in person in Singapore.
+          Built for individuals who require structure, accountability, and direct oversight.
+        </p>
+
+        <p class="text-sm text-white/60 mb-6">
+          Focus areas may include strength, body recomposition, movement quality,
+          posture, and physical discipline — guided by assessment, not trends.
+        </p>
+
+        <p class="text-sm uppercase tracking-widest text-white/50">
+          Entry sessions from
+          <span class="text-neon font-semibold normal-case">$120 / hour</span>
+        </p>
+
+        <p class="text-xs text-white/40 mt-2">
+          Longer-term protocols are discussed after assessment.
+        </p>
+      </div>
+
+      <!-- Online Coaching -->
+      <div class="border border-white/10 p-10 hover:border-neon transition">
+        <h3 class="text-xl font-bold mb-4">
+          Online Coaching
+        </h3>
+
+        <p class="text-white/70 mb-6">
+          Remote coaching for individuals who require guidance, structure,
+          and accountability beyond geographic limitation.
+        </p>
+
+        <p class="text-sm text-white/60 mb-6">
+          Programming, progress tracking, and mindset integration delivered
+          through a structured coaching framework.
+        </p>
+
+        <p class="text-sm uppercase tracking-widest text-white/50">
+          Programs starting from
+          <span class="text-neon font-semibold normal-case">$250 / month</span>
+        </p>
+
+        <p class="text-xs text-white/40 mt-2">
+          Final structure depends on goals, history, and commitment level.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="py-24 px-6 border-t border-white/10 bg-black">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+        PROOF OF TRANSFORMATION
+      </h2>
+      <p class="text-white/70 max-w-2xl mx-auto">
+        These are not temporary changes.  
+        They are the result of discipline, pressure, and execution.
+      </p>
+    </div>
+
+    <!-- ================= BEFORE / AFTER ================= -->
+    <div class="mb-24">
+      <h3 class="text-xl uppercase tracking-widest text-white/60 mb-10 text-center">
+        Before / After
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Card -->
+        <div class="border border-white/10 p-4">
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              Before
+            </div>
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              After
+            </div>
+          </div>
+          <p class="text-sm text-white/70">
+            Client A — Body recomposition & discipline reset
+          </p>
+        </div>
+
+        <div class="border border-white/10 p-4">
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              Before
+            </div>
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              After
+            </div>
+          </div>
+          <p class="text-sm text-white/70">
+            Client B — Fat loss & identity shift
+          </p>
+        </div>
+
+        <div class="border border-white/10 p-4">
+          <div class="grid grid-cols2 gap-2 mb-4 grid-cols-2">
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              Before
+            </div>
+            <div class="aspect-[3/4] bg-white/10 flex items-center justify-center text-white/40 text-xs uppercase">
+              After
+            </div>
+          </div>
+          <p class="text-sm text-white/70">
+            Client C — Strength, posture & presence
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= VIDEO TESTIMONIALS ================= -->
+    <div>
+      <h3 class="text-xl uppercase tracking-widest text-white/60 mb-10 text-center">
+        Client Words
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Video Placeholder -->
+        <div class="border border-white/10 p-4 hover:border-neon transition">
+          <div class="aspect-video bg-white/10 flex items-center justify-center mb-4">
+            <span class="text-white/40 uppercase tracking-widest text-xs">
+              Video Placeholder
+            </span>
+          </div>
+          <p class="text-sm text-white/70">
+            “This process changed how I think, train, and show up in life.”
+          </p>
+        </div>
+
+        <div class="border border-white/10 p-4 hover:border-neon transition">
+          <div class="aspect-video bg-white/10 flex items-center justify-center mb-4">
+            <span class="text-white/40 uppercase tracking-widest text-xs">
+              Video Placeholder
+            </span>
+          </div>
+          <p class="text-sm text-white/70">
+            “Not just training — this forced me to confront myself.”
+          </p>
+        </div>
+
+        <div class="border border-white/10 p-4 hover:border-neon transition">
+          <div class="aspect-video bg-white/10 flex items-center justify-center mb-4">
+            <span class="text-white/40 uppercase tracking-widest text-xs">
+              Video Placeholder
+            </span>
+          </div>
+          <p class="text-sm text-white/70">
+            “I came for the body. I stayed for the discipline.”
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= PHILOSOPHY ================= -->
+<section id="philosophy" class="py-24 px-6 border-t border-white/10">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+      ONE WHO IS TESTED
+    </h2>
+    <p class="text-white/80 mb-6">
+      The name <span class="text-neon">Molekoa</span> means:
+      <em>“One who is tested.”</em>
+    </p>
+    <p class="text-white/70">
+      Transformation demands pressure.
+      Those who endure emerge stronger, clearer, and sovereign.
+    </p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ME ================= -->
+<section id="about-me" class="py-24 px-6 border-t border-white/10 bg-black">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+    <!-- Image / Photo Placeholder -->
+    <div class="flex justify-center md:justify-start">
+      <div class="w-full max-w-sm aspect-[3/4] bg-white/10 border border-white/20 flex items-center justify-center text-white/40 uppercase tracking-widest text-xs">
+        Founder Photo
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div>
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+        ABOUT THE FOUNDER
+      </h2>
+
+      <p class="text-white/80 mb-4">
+        I am <span class="text-neon font-semibold">Thapelo Molekoa</span>, a Personal Trainer and
+        Transformation Specialist based in Singapore.
+      </p>
+
+      <p class="text-white/70 mb-4">
+        My work goes far beyond fat loss or muscle gain. I see transformation as a
+        <span class="text-neon">sacred process</span> — one that forges clarity, discipline, and
+        ultimately, mastery of self.
+      </p>
+
+      <p class="text-white/70 mb-4">
+        Every individual carries a unique psychology, history, and potential.
+        My role is to meet you exactly where you are, amplify your strengths,
+        confront your blind spots, and guide you toward the version of yourself
+        you already know you are capable of becoming.
+      </p>
+
+      <p class="text-white/70 mb-4">
+        The name <span class="text-neon">Molekoa</span> means
+        <em>“One Who Is Tested.”</em>
+        That is the truth of real transformation: it demands repeated tests of
+        character, consistency, and commitment — before reward is earned.
+      </p>
+
+      <p class="text-white/80 mt-6">
+        If you are ready to be tested, refined, and rebuilt, this path may be for you.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= CTA ================= -->
+<section id="contact" class="py-24 px-6 bg-neon text-black text-center">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black mb-6">
+      READY TO BE TESTED?
+    </h2>
+    <p class="mb-8">
+      This path is not for everyone.
+      If you are ready for real transformation — apply.
+    </p>
+    <a href="#" class="inline-block px-10 py-4 bg-black text-neon font-bold uppercase tracking-widest hover:scale-105 transition">
+      Apply for Coaching
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="py-8 text-center text-white/50 text-sm border-t border-white/10">
+  © 2026 Molekoa Mind & Muscle. All Rights Reserved.
+</footer>
+
+</body>
+</html>
