@@ -12,12 +12,8 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            neon: '#00ff00'
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif']
-          }
+          colors: { neon: '#00ff00' },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
         }
       }
     }
@@ -54,14 +50,25 @@
         APPLY FOR TRANSFORMATION
       </h1>
       <p class="text-white/70 max-w-xl mx-auto">
-        This is not a casual inquiry.  
-        Applications are reviewed intentionally.  
+        This is not a casual inquiry.<br/>
+        Applications are reviewed intentionally.<br/>
         Only those ready for discipline, pressure, and execution should proceed.
       </p>
     </div>
 
+    <!-- Success / Error Messages -->
+    <div id="status" class="hidden mb-10 border border-white/10 p-6">
+      <p id="statusText" class="text-white/80"></p>
+    </div>
+
     <!-- Form -->
-    <form class="space-y-10">
+    <form id="applyForm" class="space-y-10">
+
+      <!-- Honeypot (spam trap): keep hidden, humans won't fill -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" />
+
+      <!-- Optional source tag -->
+      <input type="hidden" name="source" value="apply-page" />
 
       <!-- Name -->
       <div>
@@ -70,6 +77,7 @@
         </label>
         <input
           type="text"
+          name="full_name"
           required
           placeholder="Your full name"
           class="w-full bg-black border border-white/20 px-4 py-4 focus:outline-none focus:border-neon transition"
@@ -83,6 +91,7 @@
         </label>
         <input
           type="text"
+          name="contact_details"
           required
           placeholder="Email or phone number"
           class="w-full bg-black border border-white/20 px-4 py-4 focus:outline-none focus:border-neon transition"
@@ -96,6 +105,7 @@
         </label>
         <input
           type="number"
+          name="age"
           required
           min="16"
           placeholder="Your age"
@@ -109,14 +119,15 @@
       <!-- Submit -->
       <div class="text-center">
         <button
+          id="submitBtn"
           type="submit"
-          class="px-12 py-4 bg-neon text-black font-bold uppercase tracking-widest hover:scale-105 transition"
+          class="px-12 py-4 bg-neon text-black font-bold uppercase tracking-widest hover:scale-105 transition disabled:opacity-60 disabled:hover:scale-100"
         >
           Submit Application
         </button>
 
         <p class="text-xs text-white/50 mt-6 max-w-md mx-auto">
-          Submitting an application does not guarantee acceptance.  
+          Submitting an application does not guarantee acceptance.<br/>
           If aligned, you will be contacted directly.
         </p>
       </div>
@@ -129,6 +140,65 @@
 <footer class="py-8 text-center text-white/50 text-sm border-t border-white/10">
   © 2026 Molekoa Mind & Muscle
 </footer>
+
+<script>
+  // 1) Paste your Apps Script Web App URL here:
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7CG9cCyjqA16lyednQumJ9VkYHhuhlt-qeBmFdhXYmqgXiclS17X-WsExWKluFuftng/exec";
+
+  const form = document.getElementById("applyForm");
+  const btn = document.getElementById("submitBtn");
+  const statusBox = document.getElementById("status");
+  const statusText = document.getElementById("statusText");
+
+  function showStatus(message, ok=true) {
+    statusBox.classList.remove("hidden");
+    statusText.textContent = message;
+    statusBox.className = ok
+      ? "mb-10 border border-neon/30 p-6"
+      : "mb-10 border border-red-500/30 p-6";
+    statusText.className = ok ? "text-white/80" : "text-white/80";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // basic front-end guard
+    const name = form.querySelector('[name="full_name"]').value.trim();
+    const contact = form.querySelector('[name="contact_details"]').value.trim();
+    const age = form.querySelector('[name="age"]').value.trim();
+
+    if (!name || !contact || !age) {
+      showStatus("Please complete all required fields.", false);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+
+    try {
+      // IMPORTANT:
+      // - Use URLSearchParams => simple request
+      // - Use mode:no-cors because Apps Script web apps do not send CORS headers by default
+      const payload = new URLSearchParams(new FormData(form));
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: payload,
+        mode: "no-cors"
+      });
+
+      // With no-cors we can't read response, but if fetch resolves, it reached the endpoint.
+      form.reset();
+      showStatus("Application received. If aligned, you will be contacted directly.", true);
+
+    } catch (err) {
+      showStatus("Submission failed. Please try again, or contact us directly.", false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Submit Application";
+    }
+  });
+</script>
 
 </body>
 </html>
